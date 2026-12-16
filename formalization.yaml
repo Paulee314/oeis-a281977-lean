@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "OEIS A281977: Sun's four-square conjecture holds for every n ≤ 10^6"
+  description: >-
+    A281977(n) counts the ways to write n = x² + y² + z² + w² with x, y, z, w nonnegative integers
+    such that both x and −7x − 8y + 8z + 16w are squares. Zhi-Wei Sun conjectured (2017) that
+    A281977(n) > 0 for every n, and the OEIS entry records that this was verified for all
+    n = 0..10^6. Epoch AI's OEIS Open benchmark states that finite claim as
+    A281977_verified_up_to_1e6. This project proves it in Lean 4 with Mathlib: for each n ≤ 10^6
+    a witness (x = a², y, z, w, b with −7x − 8y + 8z + 16w = b²) is packed into 48 bits, the
+    certificates are checked by kernel computation (decide +kernel, 101 blocks), and a soundness
+    lemma turns each passing check into A281977(n) > 0. The conjecture for all n remains open.
+  authors:
+    - "Paul Lee"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Paul Lee"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11E25", "11Y50"]
+
+sources:
+  - title: "A281977: number of ways to write n as x^2 + y^2 + z^2 + w^2 with x and -7x-8y+8z+16w squares"
+    authors:
+      - "Zhi-Wei Sun"
+    type: "web page"
+    location: "https://oeis.org/A281977"
+    relationship: "formalizes"
+    note: >-
+      The OEIS entry (February 4, 2017). Its comment "We have verified the conjecture for all
+      n = 0..10^6" is the claim proved here. The entry also reports a verification by Qing-Hu Hou
+      up to 10^8, which is not formalized.
+  - title: "Refining Lagrange's four-square theorem"
+    authors:
+      - "Zhi-Wei Sun"
+    type: "article"
+    location: "J. Number Theory 175 (2017), 167–190"
+    relationship: "background"
+    note: "Context for conjectures of this type."
+
+related_formalizations:
+  - id: "https://github.com/epoch-research/LeanOpenProblems/blob/6d71225ff2a3793a48d85b46c8c329d6046c473d/apn/data/oeis/Isolated/A281977_verified_up_to_1e6.lean"
+    relationship: "builds-on"
+    note: >-
+      The compared statement is A281977_verified_up_to_1e6 from this file, with the definition
+      copied verbatim and the import changed from FormalConjectures.Util.ProblemImports to Mathlib.
+
+status:
+  scope: >-
+    The compared theorem is proved in full for every n ≤ 10^6. The proof is a kernel computation
+    (decide +kernel over packed certificates, not native_decide) plus a soundness lemma. The
+    conjecture for all n is not addressed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (Anthropic)"]
+      framework: "Claude agent sessions (claude.ai) with a shell on the author's computer"
+      tool_setup: >-
+        AI-generated: the agent wrote the witness search (C), the certificate packing and all Lean
+        code, compiled it and iterated on compiler errors. The author chose the problem, directed
+        the work, and published it.
+      cost:
+        wall_time: "a few hours of agent time in December 2026; the full Lean build takes about 30 minutes on an Apple Mac Studio"
+        spend_usd: "subscription-based"
+        hardware: "Apple Mac Studio for the Lean builds; cloud container for the witness search and drafting"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    The author is not a professional mathematician and did not write the Lean code by hand.
+
+fidelity:
+  divergences: >-
+    None known. The definition is Epoch AI's, copied verbatim, and the statement is theirs. Before
+    this package, the same proof was ported to Epoch AI's own checking setup for OEIS Open
+    (formal-conjectures commit 67338a157bbb8d87e9a349d662f82a868bda6327, Lean v4.27.0) and
+    Comparator accepted it there against the benchmark's own file.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5 (Anthropic)"
+  notes: >-
+    All 1,000,001 witnesses were also re-verified outside Lean. The fully elaborated statement was
+    compared between Challenge.lean and Solution.lean. No human expert has reviewed this work.
+
+alignment:
+  namespace: "A281977Cert"
+  statements:
+    - source: "OEIS A281977: \"We have verified the conjecture for all n = 0..10^6.\""
+      lean: "A281977_verified_up_to_1e6"
+      module: "Solution"
+      status: "proved"
+      note: "A281977(n) > 0 for every n ≤ 10^6."
+
+acknowledgements: >-
+  Mathlib; Epoch AI's OEIS Open benchmark for the statement; the OEIS.

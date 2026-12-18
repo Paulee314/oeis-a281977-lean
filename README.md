@@ -1,5 +1,7 @@
 # OEIS A281977 in Lean: verified for every n ≤ 10^6
 
+[![Lean build and axiom audit](https://github.com/Paulee314/oeis-a281977-lean/actions/workflows/lean.yml/badge.svg)](https://github.com/Paulee314/oeis-a281977-lean/actions/workflows/lean.yml)
+
 [A281977](https://oeis.org/A281977)(n) counts the ways to write n = x² + y² + z² + w² with x, y, z, w
 nonnegative integers such that both x and −7x − 8y + 8z + 16w are squares. Zhi-Wei Sun conjectured
 in 2017 that A281977(n) > 0 for every n. The OEIS entry says the conjecture was verified for all

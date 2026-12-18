@@ -8,6 +8,7 @@ authors:
 title: "OEIS A281977 in Lean: verified for every n ≤ 10^6"
 version: "1.0.0"
 date-released: "2026-12-18"
+doi: "10.5281/zenodo.25396610"
 license: "Apache-2.0"
 url: "https://github.com/Paulee314/oeis-a281977-lean"
 repository-code: "https://github.com/Paulee314/oeis-a281977-lean"
